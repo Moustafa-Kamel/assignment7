@@ -1,0 +1,517 @@
+
+/* ----------------------------------------------------------------------------------------------------*/
+
+/* ============================================================
+   GAME ARENA — Custom CSS
+   (Bootstrap extension — only what Bootstrap can't do)
+   ============================================================ */
+
+/* ── 1. CSS VARIABLES ── */
+:root {
+    --clr-primary:       #cbfe1c;
+    --clr-primary-dark:  #84cc16;
+    --clr-primary-glow:  rgba(163, 230, 53, 0.25);
+
+    --clr-dark:   #0b0e13;
+    --clr-dark-2: #111111;
+    --clr-dark-3: #1a1a1a;
+    --clr-dark-4: #1e2939;
+
+    --clr-white:  #f1f1f1;
+    --clr-muted:  #d1d5dc;
+    --clr-muted-2:#6b7280;
+
+    --clr-border:       rgba(163, 230, 53, 0.15);
+    --clr-border-hover: rgba(163, 230, 53, 0.5);
+
+    --gradient-primary: linear-gradient(135deg, #cbfe1c 0%, #05df72 100%);
+    --gradient-card:    linear-gradient(180deg, transparent 50%, rgba(0,0,0,.9) 100%);
+
+    --shadow-primary:    0 0 20px rgba(163, 230, 53, 0.3);
+    --shadow-primary-lg: 0 0 40px rgba(163, 230, 53, 0.4);
+
+    --transition-fast: all 0.2s ease;
+    --transition-base: all 0.3s ease-in-out;
+    --transition-slow: all 0.5s ease;
+
+    --radius-sm:  6px;
+    --radius-md:  12px;
+    --radius-lg:  20px;
+    --radius-pill:50px;
+}
+
+
+/* ── 2. FONTS ── */
+@font-face {
+    font-family: "Chakra Petch";
+    src: url(../fonts/ChakraPetch-Regular.ttf);
+}
+@font-face {
+    font-family: "Days One";
+    src: url(../fonts/DaysOne-Regular.ttf);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+p  { margin-block: 0; }
+
+body      { font-family: "Chakra Petch", sans-serif; }
+h1,h2,h3,h4,h5,h6 { font-family: "Days One", sans-serif; }
+
+
+/* ── 3. FONT SIZES (Bootstrap only ships fs-1→fs-6) ── */
+.fs-hero { font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.25; }
+.fs-48   { font-size: 3rem;    line-height: 1; }
+.fs-7    { font-size: 0.95rem; }
+.fs-8    { font-size: 0.85rem; }
+.fs-9    { font-size: 0.75rem; }
+.fs-xl   { font-size: 1.125rem; }
+.fs-2xl  { font-size: 1.25rem;  }
+.fs-3xl  { font-size: 1.5rem;   }
+.ls-widest { letter-spacing: 0.2em; }
+
+
+/* ── 4. COLORS ── */
+.text-primary-lime  { color: var(--clr-primary)  !important; }
+.text-muted-custom  { color: var(--clr-muted)    !important; }
+.text-grey          { color: #99a1af; }
+
+.bg-dark-1 { background-color: var(--clr-dark)   !important; }
+.bg-dark-2 { background-color: var(--clr-dark-2) !important; }
+.bg-dark-3 { background-color: var(--clr-dark-3) !important; }
+.bg-dark-4 { background-color: var(--clr-dark-4) !important; }
+.bg-primary-lime   { background-color: var(--clr-primary) !important; }
+.gradient-primary  { background-image: var(--gradient-primary); }
+
+
+/* ── 5. SPACING (beyond Bootstrap's p-5 = 3rem) ── */
+.p-32  { padding: 2rem  !important; }
+.py-64 { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+.py-96 { padding-top: 6rem !important; padding-bottom: 6rem !important; }
+.mb-32 { margin-bottom: 2rem !important; }
+.mb-64 { margin-bottom: 4rem !important; }
+.mt-128{ margin-top: 6rem   !important; }
+
+
+/* ── 6. LAYOUT HELPERS ── */
+.container-max-w { max-width: 80rem; }
+.min-w           { min-width: max-content; }
+.obj-cover       { object-fit: cover; }
+
+
+/* ── 7. BADGES ── */
+.badge-game {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    background-color: #00000080;
+    backdrop-filter: blur(8px);
+    color: var(--clr-white);
+    border: 1px solid rgba(163, 230, 53, 0.3);
+    border-radius: var(--radius-sm);
+}
+
+
+/* ── 8. BUTTONS ── */
+.btn-move {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #000;
+    background: var(--clr-primary);
+    border: none;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition-base);
+    z-index: 1;
+    text-decoration: none;
+    border-radius: .5rem;
+}
+.btn-move::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, #0000, #fff6, #0000);
+    transform: skewX(-20deg);
+    transition: left 0.6s;
+    z-index: -1;
+}
+.btn-move:hover            { color: #000; background-color: var(--clr-primary); }
+.btn-move:hover::before    { left: 140%; }
+
+.btn-move-outline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--clr-primary);
+    background: transparent;
+    border: 2px solid var(--clr-primary);
+    border-radius: .5rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition-base);
+    z-index: 1;
+    text-decoration: none;
+}
+.btn-move-outline::before {
+    content: "";
+    background: linear-gradient(90deg, #0000, #fff6, #0000);
+    width: 100%; height: 100%;
+    transition: left .6s;
+    position: absolute;
+    top: 0; left: -100%;
+}
+.btn-move-outline:hover          { color: #000; background-color: var(--clr-primary); }
+.btn-move-outline:hover::before  { left: 140%; }
+
+
+/* ── 9. WHAT WE DO CARDS ── */
+.what-we-do-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.card-move {
+    color: #f1f1f1;
+    background: var(--clr-dark-3);
+    border: 2px solid #1e2939;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1;
+}
+.card-move:has(img) { border: none; cursor: auto; }
+.card-move:has(img):hover { border: none; }
+.card-move img { object-fit: cover; width: 100%; height: 100%; display: block; }
+
+.top-hover {
+    border-top: 24px solid #4a5565;
+    border-right: 24px solid transparent;
+    width: 0; height: 0;
+    left: -24px; top: -24px;
+    position: absolute;
+    transition: var(--transition-base);
+}
+.bottom-hover {
+    border-bottom: 24px solid #4a5565;
+    border-left: 24px solid transparent;
+    width: 0; height: 0;
+    bottom: -24px; right: -24px;
+    position: absolute;
+    transition: var(--transition-base);
+}
+.icon-card { transition: var(--transition-base); }
+
+.card-move:hover { border-color: var(--clr-primary); }
+.card-move:hover .top-hover    { top: 16px;    left: 16px;   border-top-color:    var(--clr-primary); }
+.card-move:hover .bottom-hover { bottom: 16px; right: 16px;  border-bottom-color: var(--clr-primary); }
+.card-move:hover .icon-card    { background-color: var(--clr-primary) !important; }
+.card-move:hover .icon-card i  { color: var(--clr-dark-3) !important; }
+
+
+/* ── 10. GAME CARDS (Latest Games) ── */
+.card-game {
+    position: relative;
+    border: 2px solid transparent;
+    transition: var(--transition-base);
+    overflow: hidden;
+    cursor: pointer;
+}
+.card-game img { transition: var(--transition-base); vertical-align: middle; }
+.card-game:hover img  { transform: scale(1.08); }
+.card-game:hover      { border-color: var(--clr-primary); }
+.card-game:hover .hover-card   { opacity: 1; }
+.card-game:hover .card-badges  { transform: translateY(0); opacity: 1; }
+.card-game:hover .card-title   { transform: translateY(0); opacity: 1; }
+
+.hover-card {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 66.6667%;
+    background: linear-gradient(to top, rgba(203,254,28,.8) 0%, rgba(203,254,28,.4) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+.card-content {
+    position: absolute;
+    inset: 0;
+    padding: 1.5rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-badges {
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+.card-title {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+
+/* ── 11. TEAM CARDS ── */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+}
+.card-team {
+    background-color: #101828;
+    cursor: pointer;
+    position: relative;
+    color: #f1f1f1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+.image-team {
+    height: 320px;
+    position: relative;
+    transition: var(--transition-base);
+}
+.image-team img { width: 100%; height: 100%; object-fit: cover; border-radius: 1rem; }
+
+.layer {
+    opacity: 0.6;
+    background-image: linear-gradient(to top, #000 0%, transparent 50%, transparent 100%);
+    inset: 0;
+}
+.card-team .image-team::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    z-index: 1;
+    backdrop-filter: grayscale() brightness(.9);
+    height: 100%;
+    transition: transform .8s cubic-bezier(.4,0,.2,1);
+}
+.card-team:hover .image-team::before { transform: translateY(-100%); }
+
+.rotate-text { writing-mode: vertical-rl; font-size: 18px; line-height: 1.5; }
+
+
+/* ── 12. NAVBAR ── */
+#header-nav {
+    background-color: var(--clr-dark);
+    border-bottom: 1px solid var(--clr-border);
+    z-index: 50;
+}
+.nav-link {
+    color: var(--clr-white);
+    transition: color .15s ease-in-out;
+}
+.my-active,
+.nav-link:hover { color: var(--clr-primary) !important; }
+
+
+/* ── 13. SECTION DECORATIONS ── */
+.main-article p:first-child::before {
+    content: "";
+    position: absolute;
+    width: 64px; height: 2px;
+    left: -80px; top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, rgba(11,14,19,1) 2%, rgba(203,254,28,1) 100%);
+}
+.main-article p:first-child::after {
+    content: "";
+    position: absolute;
+    width: 64px; height: 2px;
+    right: -80px; top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(270deg, rgba(11,14,19,1) 2%, rgba(203,254,28,1) 100%);
+}
+
+.section-separator {
+    padding-bottom: 3rem;
+    position: relative;
+}
+.section-separator::after {
+    content: "";
+    width: 80%;
+    max-width: 600px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(203,254,28,.2) 20%, #cbfe1c 80%, transparent);
+    box-shadow: 0 0 10px rgba(163,230,53,1);
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+}
+
+
+/* ── 14. HEADER / HERO ── */
+.header-content {
+    background-image: linear-gradient(#000000e0, #000000e0), url(../images/hero-bg.jpg);
+    background-position: 50%;
+    background-size: cover;
+    padding-top: 7.5rem;
+    padding-bottom: 4rem;
+    min-height: 100vh;
+    color: var(--clr-white);
+}
+.hero-image { background: var(--gradient-primary); }
+.hero-image img { width: 100%; border-radius: 16px; height: 24rem; object-fit: cover; }
+.hero-float-card {
+    left: -1.5rem; bottom: -1.5rem;
+    z-index: 9;
+    border: 1px solid #364153;
+}
+.hero-float-card p.fs-9  { color: var(--clr-muted-2); }
+.hero-float-card p.fs-2xl{ line-height: 1.4; font-weight: bolder; }
+.row .text-center p      { line-height: 1.625; font-size: 16px; color: #d1d5dc; }
+
+
+/* ── 15. CAROUSEL BUTTONS ── */
+.btn-game-next,
+.btn-game-prev {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    color: #fff;
+    background: transparent;
+    border: 2px solid var(--clr-muted-2);
+    border-radius: 50%;
+    opacity: .5;
+    transition: opacity .15s ease;
+}
+.btn-game-next:hover,
+.btn-game-prev:hover { border-color: var(--clr-primary); }
+
+
+/* ── 16. SPONSORS MARQUEE ── */
+.marquee-wrapper {
+    overflow: hidden;
+    position: relative;
+    padding: 1.5rem 0;
+    z-index: 1;
+}
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; width: 120px; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.marquee-wrapper::before { left: -20px;  background: linear-gradient(to right, #101828, transparent); }
+.marquee-wrapper::after  { right: -20px; background: linear-gradient(to left,  #101828, transparent); }
+
+.marquee-track,
+.marquee-track-right {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+    align-items: center;
+}
+.marquee-track       { animation: marquee-scroll-left  30s linear infinite; }
+.marquee-track-right { animation: marquee-scroll-right 30s linear infinite; }
+.marquee-track img,
+.marquee-track-right img { height: 100px; width: auto; border-radius: 12px; transition: var(--transition-fast); }
+
+.circle-shadow {
+    width: 1200px; height: 350px;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(203,254,28,.2) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+}
+.isolate { isolation: isolate; }
+
+
+/* ── 17. CONTACT ── */
+.contact-us { background-image: linear-gradient(to bottom right, #101828, #0b0e13); }
+
+.grid-contact-us {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+.info-contact div.rounded-circle { width: 4rem; height: 4rem; }
+
+.contact-icon {
+    width: 3rem; height: 3rem;
+    background-color: #0b0e13;
+    cursor: pointer;
+}
+
+form input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
+form :first-child { grid-template-columns: repeat(2, 1fr); }
+form label {
+    font-size: .875rem;
+    color: #d1d5dc;
+    line-height: 1.42857;
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+form textarea {
+    color: #f1f1f1;
+    padding: 12px 16px !important;
+    background: #364153 !important;
+    border-radius: var(--radius-md) !important;
+    transition: var(--transition-fast) !important;
+    resize: none;
+    width: 100%;
+}
+textarea:focus { outline: none !important; }
+
+.input-game {
+    background: #364153 !important;
+    border: 1px solid #4a5565 !important;
+    color: #f1f1f1 !important;
+    border-radius: var(--radius-md) !important;
+    padding: 12px 16px !important;
+    transition: var(--transition-fast) !important;
+    width: 100%;
+}
+.input-game:focus        { border-color: var(--clr-primary) !important; outline: none !important; }
+.input-game::placeholder { color: var(--clr-white) !important; }
+.input-game option       { color: var(--clr-white); }
+
+.info-form {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #364153;
+}
+.info-form div { grid-template-columns: repeat(2, 1fr); }
+
+
+/* ── 18. FOOTER ── */
+footer div .d-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.last-footer { border-top: 1px solid #1e2939; padding-top: 32px; }
+.icon-footer a:hover   { color: var(--clr-primary); }
+.list-footer ul li:hover { color: var(--clr-primary); cursor: pointer; }
+
+
+/* ── 19. SCROLLBAR & SELECTION ── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-dark); }
+::-webkit-scrollbar-thumb { background: var(--clr-primary); border-radius: 3px; }
+::selection               { background: var(--clr-primary); color: #000; }
+
+
+/* ── 20. KEYFRAMES ── */
+@keyframes marquee-scroll-left  { from { transform: translateX(0);    } to { transform: translateX(-50%); } }
+@keyframes marquee-scroll-right { from { transform: translateX(-50%); } to { transform: translateX(0);    } }

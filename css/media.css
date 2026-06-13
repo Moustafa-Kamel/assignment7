@@ -1,0 +1,317 @@
+/* ============================================================
+   GAME ARENA — Responsive Styles (media.css)
+   ============================================================ */
+
+/* ── Global: prevent horizontal scroll from animations ── */
+html,
+body {
+    overflow-x: hidden;
+}
+
+
+/* ── Large (≤ 992px) ── */
+@media (max-width: 992px) {
+
+    .what-we-do-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-float-card {
+        left: 0.5rem;
+        bottom: 0.5rem;
+    }
+
+    footer div .d-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ── Medium (≤ 768px) ── */
+@media (max-width: 768px) {
+
+    .fs-hero {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+    }
+
+    .fs-48 {
+        font-size: 1.6rem;
+    }
+
+    .py-96 {
+        padding-top: 4rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    .mt-128 {
+        margin-top: 3rem !important;
+    }
+
+    .mobile-links {
+        min-height: 300px;
+    }
+
+    .mobile-links ul {
+        border-bottom: 1px solid #1e2939;
+    }
+
+    .mobile-links ul li {
+        margin-bottom: 30px;
+    }
+
+    .mobile-links .d-lg-none {
+        margin-top: 8px;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: start !important;
+    }
+
+    .mobile-links .d-lg-none span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    button:focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    .navbar-toggler:focus {
+        text-decoration: none;
+        outline: none;
+        box-shadow: 0 0 0 rgb(0, 0, 0, 0.2);
+    }
+
+    .grid-contact-us {
+        grid-template-columns: 1fr;
+    }
+
+    .main-article p:first-child::before,
+    .main-article p:first-child::after {
+        display: none;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer div .d-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .last-footer .d-flex {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        text-align: center;
+        align-items: center;
+    }
+
+    .navbar-toggler:hover {
+        color: #cbfe1c;
+    }
+}
+
+
+/* ── Small (≤ 576px) ── */
+@media (max-width: 576px) {
+
+    /* ── Navbar: hide top icons + Sign In ── */
+    .d-lg-flex.gap-3 {
+        display: none !important;
+    }
+
+    /* Keep logo + toggler always on the same fixed row */
+    .navbar .container {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        position: relative;
+    }
+
+    .mobile-links {
+        min-height: 600px;
+    }
+
+    .mobile-links ul {
+        border-bottom: 1px solid #1e2939;
+    }
+
+    .mobile-links ul li {
+        margin-bottom: 30px;
+    }
+
+    .mobile-links .d-lg-none {
+        margin-top: 8px;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: start !important;
+    }
+
+    .mobile-links .d-lg-none span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    button:focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    .navbar-toggler:focus {
+        text-decoration: none;
+        outline: none;
+        box-shadow: 0 0 0 rgb(0, 0, 0, 0.2);
+    }
+
+    /* Menu drops below the navbar row without pushing toggler */
+    #main {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--clr-dark);
+        border-top: 1px solid rgba(163, 230, 53, 0.15);
+        padding: 1rem 1.5rem 1.5rem;
+        z-index: 999;
+        margin-left: 0 !important;
+
+    }
+
+    /* Sign In + icons at bottom of mobile menu */
+    .navbar-mobile-actions {
+        display: flex !important;
+        align-items: center;
+        gap: 1rem;
+        padding-top: 1rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid rgba(163, 230, 53, 0.15);
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    /* ── Fonts ── */
+    .fs-48 {
+        font-size: 1.4rem;
+    }
+
+    .fs-hero {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+    }
+
+    /* ── What We Do ── */
+    .what-we-do-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #what-we-do .main-article h2,
+    #what-we-do .main-article p.fs-48 {
+        font-size: 1.4rem !important;
+    }
+
+    /* ── Spacing ── */
+    .p-32 {
+        padding: 1.25rem !important;
+    }
+
+    .py-64 {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    /* ── Hero ── */
+    .hero-image img {
+        height: 16rem;
+    }
+
+    .hero-float-card {
+        left: 0.5rem;
+        bottom: 0.5rem;
+        padding: 0.75rem !important;
+        max-width: 180px;
+    }
+
+    .hero-float-card .fs-2xl {
+        font-size: 1rem !important;
+    }
+
+    .hero-float-card .fa-trophy {
+        font-size: 1.2rem !important;
+    }
+
+    /* ── Contact ── */
+    .info-contact div.rounded-circle {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    /* ── Game cards ── */
+    .card-game img {
+        height: 200px !important;
+    }
+
+    /* ── Form ── */
+    form :first-child {
+        grid-template-columns: 1fr !important;
+    }
+
+    .input-game {
+        width: 100% !important;
+        display: block;
+    }
+
+    /* ── info-form: 24/7 and <1hr side by side ── */
+    .info-form {
+        display: block !important;
+    }
+
+    .info-form>div {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem;
+    }
+
+    /* ── Carousel controls ── */
+    .btn-game-next,
+    .btn-game-prev {
+        padding: 0.75rem;
+    }
+
+    /* ── Sponsors: prevent overflow ── */
+    #sponsors {
+        overflow: hidden;
+    }
+
+    .marquee-wrapper {
+        overflow: hidden !important;
+    }
+
+    .marquee-wrapper::before,
+    .marquee-wrapper::after {
+        width: 60px;
+    }
+
+    /* ── Section decorators ── */
+    .main-article p:first-child::before,
+    .main-article p:first-child::after {
+        display: none;
+    }
+
+    /* ── Team grid ── */
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* ── Footer last row ── */
+    .last-footer .d-flex {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        text-align: center;
+    }
+}
